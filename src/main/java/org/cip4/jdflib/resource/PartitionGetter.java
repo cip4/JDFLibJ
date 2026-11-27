@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.Set;
 
 import org.cip4.jdflib.core.AttributeName;
+import org.cip4.jdflib.core.ElementName;
 import org.cip4.jdflib.core.JDFElement;
 import org.cip4.jdflib.core.JDFException;
 import org.cip4.jdflib.core.KElement;
@@ -1027,7 +1028,7 @@ public class PartitionGetter
 								final VElement v = r.getChildElementVector_KElement(null, null, null, true, 0);
 								for (final KElement e : v)
 								{
-									if (!e.getNodeName().equals(r.getNodeName()))
+									if (!e.getNodeName().equals(r.getNodeName()) && !rNew.hasChildElement(ElementName.IDENTICAL, null))
 									{
 										rNew.copyElement(e, null);
 									}
