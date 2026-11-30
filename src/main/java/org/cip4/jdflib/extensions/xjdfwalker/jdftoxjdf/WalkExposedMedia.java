@@ -80,12 +80,12 @@ import org.cip4.jdflib.util.StringUtil;
 /**
  * @author Rainer Prosi, Heidelberger Druckmaschinen
  */
-public class WalkExposeMedia extends WalkResource
+public class WalkExposedMedia extends WalkResource
 {
 	/**
 	 *
 	 */
-	public WalkExposeMedia()
+	public WalkExposedMedia()
 	{
 		super();
 	}

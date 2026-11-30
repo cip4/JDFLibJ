@@ -89,10 +89,9 @@ public class WalkResourceInfo extends WalkJDFSubElement
 			n0 = 0;
 			for (final KElement e : vr)
 			{
-				if (e instanceof JDFResource)
+				if (e instanceof final JDFResource r)
 				{
 					n0++;
-					final JDFResource r = (JDFResource) e;
 					if (nRes == 0)
 					{
 						setResource(ri, r, eNew);
@@ -110,7 +109,6 @@ public class WalkResourceInfo extends WalkJDFSubElement
 
 		moveToResourceSet((JDFResourceInfo) eNew, ri);
 		updateInfos((JDFResourceInfo) eNew);
-		eNew.removeAttribute(AttributeName.RESOURCENAME);
 		resInfo.removeChildrenByClass(JDFPart.class);
 		return eNew;
 	}
@@ -141,14 +139,13 @@ public class WalkResourceInfo extends WalkJDFSubElement
 						}
 					}
 					n++;
-					ri.copyAttribute(AttributeName.RESOURCENAME, ri.getElement(XJDFConstants.ResourceSet), AttributeName.NAME, null, null);
+					ri.removeAttribute(AttributeName.RESOURCENAME);
 				}
 			}
 		}
 	}
 
 	/**
-	 *
 	 * @param ri
 	 * @param ap
 	 */
@@ -178,6 +175,8 @@ public class WalkResourceInfo extends WalkJDFSubElement
 		{
 			ri.removeAttribute(XJDFConstants.ExternalID);
 		}
+		ri.removeAttribute(AttributeName.RESOURCENAME);
+
 		ri.removeChild(ElementName.AMOUNTPOOL, null, 0);
 		jdfRI.removeChild(ElementName.AMOUNTPOOL, null, 0);
 	}
@@ -243,7 +242,9 @@ public class WalkResourceInfo extends WalkJDFSubElement
 		set.moveAttribute(AttributeName.UNIT, ri);
 		set.moveAttribute(AttributeName.USAGE, ri);
 		if (ri.hasNonEmpty(AttributeName.DESCRIPTIVENAME))
+		{
 			set.moveAttribute(AttributeName.DESCRIPTIVENAME, ri);
+		}
 		return set;
 	}
 

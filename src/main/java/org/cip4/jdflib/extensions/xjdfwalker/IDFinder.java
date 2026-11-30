@@ -74,13 +74,14 @@ public class IDFinder extends BaseElementWalker
 	 * ensure that we always have a SIGNATURENAME partition in case we have a SHEETNAME
 	 *
 	 * @param part the partmap
-	 *
 	 * @return
 	 */
 	public static JDFAttributeMap getPartMap(final JDFPart part)
 	{
 		if (part == null)
+		{
 			return new JDFAttributeMap();
+		}
 		final JDFAttributeMap p = part.getAttributeMap();
 		if (!p.isEmpty())
 		{
@@ -159,7 +160,6 @@ public class IDFinder extends BaseElementWalker
 	 * the link and ref walker
 	 *
 	 * @author prosirai
-	 *
 	 */
 	public class WalkResource extends BaseWalker
 	{
@@ -195,7 +195,7 @@ public class IDFinder extends BaseElementWalker
 
 		private String getParentID(final KElement e, final VElement parts)
 		{
-			String idParent = e.getParentNode_KElement().getAttribute(AttributeName.ID, null, null);
+			String idParent = e.getParentNode_KElement().getNonEmpty(AttributeName.ID);
 			final KElement part = parts == null ? null : parts.get(0);
 			if (part != null && needSplitPart)
 			{
@@ -204,9 +204,9 @@ public class IDFinder extends BaseElementWalker
 				{
 					idParent += "." + productID;
 				}
+				return idParent;
 			}
-
-			return idParent;
+			return e.getID();
 		}
 
 		/**
@@ -223,7 +223,7 @@ public class IDFinder extends BaseElementWalker
 				return false;
 			}
 			final String localName = toCheck.getLocalName();
-			return (localName.equals(XJDFConstants.Resource) || localName.equals("Parameter"));
+			return (XJDFConstants.Resource.equals(localName) || "Parameter".equals(localName));
 		}
 
 	}
@@ -232,7 +232,6 @@ public class IDFinder extends BaseElementWalker
 	 * the link and ref walker
 	 *
 	 * @author prosirai
-	 *
 	 */
 	public class WalkSet extends BaseWalker
 	{

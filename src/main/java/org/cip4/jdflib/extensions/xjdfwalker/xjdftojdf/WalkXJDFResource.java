@@ -53,6 +53,7 @@ import org.cip4.jdflib.datatypes.VJDFAttributeMap;
 import org.cip4.jdflib.extensions.ResourceHelper;
 import org.cip4.jdflib.extensions.SetHelper;
 import org.cip4.jdflib.extensions.xjdfwalker.IDFinder;
+import org.cip4.jdflib.extensions.xjdfwalker.IDPart;
 import org.cip4.jdflib.extensions.xjdfwalker.XJDFToJDFConverter;
 import org.cip4.jdflib.jmf.JDFResourceInfo;
 import org.cip4.jdflib.node.JDFNode;
@@ -131,6 +132,13 @@ public class WalkXJDFResource extends WalkXElement
 			else if (parent instanceof JDFResourceInfo)
 			{
 				rl = (JDFResourceInfo) parent;
+				String resID = xjdfRes.getID();
+				final IDPart p = xjdfToJDFImpl.idMap.get(resID);
+				if (p != null)
+				{
+					resID = p.getID();
+				}
+				map.putNotNull(AttributeName.ID, resID);
 			}
 			final JDFAttributeMap partMap = vParts.get(0);
 			handleParts(newPartition, vParts, rl);

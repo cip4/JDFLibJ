@@ -42,6 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import org.cip4.jdflib.JDFTestCaseBase;
 import org.cip4.jdflib.auto.JDFAutoDeviceInfo.EnumDeviceCondition;
+import org.cip4.jdflib.auto.JDFAutoMedia.EMediaType;
 import org.cip4.jdflib.auto.JDFAutoMedia.EnumMediaType;
 import org.cip4.jdflib.auto.JDFAutoQueueEntry.EnumQueueEntryStatus;
 import org.cip4.jdflib.auto.JDFAutoResourceCmdParams.EnumUpdateMethod;
@@ -78,6 +79,7 @@ import org.cip4.jdflib.jmf.JDFResourceQuParams;
 import org.cip4.jdflib.jmf.JDFResponse;
 import org.cip4.jdflib.jmf.JDFResumeQueueEntryParams;
 import org.cip4.jdflib.resource.process.JDFColor;
+import org.cip4.jdflib.resource.process.JDFComponent;
 import org.cip4.jdflib.resource.process.JDFMedia;
 import org.cip4.jdflib.util.StringUtil;
 import org.junit.jupiter.api.Test;
@@ -92,7 +94,7 @@ class XJMFToJMFConverterTest extends JDFTestCaseBase
 	 *
 	 */
 	@Test
-	void testResourceInfoInfoJobID()
+	void testResourceInfoJobID()
 	{
 		final XJMFHelper h = new XJMFHelper();
 		final MessageHelper mh = h.appendMessage(EnumFamily.Signal, EnumType.Resource);
@@ -106,6 +108,32 @@ class XJMFToJMFConverterTest extends JDFTestCaseBase
 			rh.setResourceAttribute(XJDFConstants.InkType, "Ink");
 			rh.setAmount(i++ * 42, null, true);
 		}
+
+		writeRoundTripX(h, "resinfo", EnumValidationLevel.Complete);
+
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	void testResourceInfoMediaRef()
+	{
+		final XJMFHelper h = new XJMFHelper();
+		final MessageHelper mh = h.appendMessage(EnumFamily.Signal, EnumType.Resource);
+		final JDFResourceInfo ri = (JDFResourceInfo) mh.appendElement(ElementName.RESOURCEINFO);
+		ri.setAttribute(AttributeName.JOBID, "j1");
+		final SetHelper comps = ri.appendResourceSet(ElementName.COMPONENT, false);
+		final ResourceHelper compr = comps.getCreatePartition(0, true);
+		final JDFComponent comp = (JDFComponent) compr.getResource();
+
+		final JDFResourceInfo rim = (JDFResourceInfo) mh.appendElement(ElementName.RESOURCEINFO);
+		rim.setAttribute(AttributeName.JOBID, "j1");
+		final SetHelper medias = rim.appendResourceSet(ElementName.MEDIA, false);
+		final ResourceHelper mediar = medias.getCreatePartition(0, true);
+		mediar.setID("Med_1");
+		mediar.setResourceAttribute(AttributeName.MEDIATYPE, EMediaType.Paper.name());
+		mediar.ensureReference(comp);
 
 		writeRoundTripX(h, "resinfo", EnumValidationLevel.Complete);
 
