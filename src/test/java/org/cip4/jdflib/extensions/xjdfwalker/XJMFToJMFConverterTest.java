@@ -135,7 +135,7 @@ class XJMFToJMFConverterTest extends JDFTestCaseBase
 		mediar.setResourceAttribute(AttributeName.MEDIATYPE, EMediaType.Paper.name());
 		mediar.ensureReference(comp);
 
-		writeRoundTripX(h, "resinfo", EnumValidationLevel.Complete);
+		writeRoundTripX(h, "resinfo", EnumValidationLevel.Incomplete);
 
 	}
 

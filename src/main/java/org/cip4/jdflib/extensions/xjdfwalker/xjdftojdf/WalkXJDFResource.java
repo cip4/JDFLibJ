@@ -134,11 +134,16 @@ public class WalkXJDFResource extends WalkXElement
 				rl = (JDFResourceInfo) parent;
 				String resID = xjdfRes.getID();
 				final IDPart p = xjdfToJDFImpl.idMap.get(resID);
+				VJDFAttributeMap pMap = new VJDFAttributeMap();
 				if (p != null)
 				{
 					resID = p.getID();
+					pMap = p.getPartMap();
 				}
-				map.putNotNull(AttributeName.ID, resID);
+				if (VJDFAttributeMap.isEmpty(pMap))
+				{
+					map.putNotNull(AttributeName.ID, resID);
+				}
 			}
 			final JDFAttributeMap partMap = vParts.get(0);
 			handleParts(newPartition, vParts, rl);
