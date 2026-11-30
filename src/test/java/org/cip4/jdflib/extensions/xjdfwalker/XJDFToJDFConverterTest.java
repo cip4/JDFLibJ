@@ -51,6 +51,7 @@ import org.cip4.jdflib.auto.JDFAutoAssembly.EnumOrder;
 import org.cip4.jdflib.auto.JDFAutoBinderySignature.EnumBinderySignatureType;
 import org.cip4.jdflib.auto.JDFAutoConventionalPrintingParams.EnumWorkStyle;
 import org.cip4.jdflib.auto.JDFAutoInterpretingParams.EnumPrintQuality;
+import org.cip4.jdflib.auto.JDFAutoMedia.EPolarity;
 import org.cip4.jdflib.auto.JDFAutoMedia.EnumMediaType;
 import org.cip4.jdflib.auto.JDFAutoPart.EPreviewType;
 import org.cip4.jdflib.auto.JDFAutoPart.EnumSide;
@@ -128,6 +129,7 @@ import org.cip4.jdflib.resource.process.JDFConventionalPrintingParams;
 import org.cip4.jdflib.resource.process.JDFDeliveryParams;
 import org.cip4.jdflib.resource.process.JDFDieLayout;
 import org.cip4.jdflib.resource.process.JDFDieLayoutProductionParams;
+import org.cip4.jdflib.resource.process.JDFExposedMedia;
 import org.cip4.jdflib.resource.process.JDFIdentical;
 import org.cip4.jdflib.resource.process.JDFLayout;
 import org.cip4.jdflib.resource.process.JDFMedia;
@@ -247,6 +249,28 @@ class XJDFToJDFConverterTest extends JDFTestCaseBase
 		assertEquals("pl1", jdf.getJDF(0).getResource(ElementName.EXPOSEDMEDIA).getDescriptiveName());
 		assertEquals("pl1", jdf.getJDF(1).getResource(ElementName.EXPOSEDMEDIA).getDescriptiveName());
 		assertTrue(jdf.getJDF(0).getPredecessors(false, true).contains(jdf.getJDF(1)));
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	void testPlatesPolarity()
+	{
+		final XJDFToJDFConverter xCon = new XJDFToJDFConverter(null);
+		final XJDFHelper h = new XJDFHelper("j1", "jp1");
+		h.addType(EnumType.ImageSetting);
+		final SetHelper xm = h.getCreateSet(ElementName.EXPOSEDMEDIA, EnumUsage.Output);
+		xm.getCreateResource().setDescriptiveName("pl1");
+		xm.getCreateResource().setResourceAttribute(AttributeName.POLARITY, EPolarity.Negative.name());
+		final JDFDoc d = xCon.convert(h);
+		final JDFNode jdf = d.getJDFRoot();
+		final JDFExposedMedia xm1 = (JDFExposedMedia) jdf.getResource(ElementName.EXPOSEDMEDIA);
+		assertEquals("pl1", xm1.getDescriptiveName());
+		assertFalse(xm1.getPolarity());
+
+		final KElement xjdf1 = new JDFToXJDF().convert(jdf);
+		assertEquals(EPolarity.Negative.name(), xjdf1.getXPathAttribute("ResourceSet/Resource/ExposedMedia/@Polarity", null));
 	}
 
 	/**

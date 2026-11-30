@@ -56,11 +56,9 @@ import org.cip4.jdflib.util.JavaEnumUtil;
 import org.cip4.jdflib.util.StringUtil;
 
 /**
- *
  * @author Rainer Prosi, Heidelberger Druckmaschinen
- *
  */
-public class WalkMedia extends WalkIntentResource
+public class WalkMedia extends WalkResource
 {
 	/**
 	 *
