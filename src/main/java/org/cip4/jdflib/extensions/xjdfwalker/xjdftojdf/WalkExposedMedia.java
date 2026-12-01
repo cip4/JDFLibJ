@@ -75,7 +75,7 @@ public class WalkExposedMedia extends WalkResource
 		final EPolarity ePol = EPolarity.getEnum(pol);
 		if (ePol != null)
 		{
-			elem.setAttribute(AttributeName.POLARITY, EPolarity.Positive.equals(pol), null);
+			elem.setAttribute(AttributeName.POLARITY, EPolarity.Positive.equals(ePol), null);
 		}
 		super.updateAttributes(elem);
 	}
