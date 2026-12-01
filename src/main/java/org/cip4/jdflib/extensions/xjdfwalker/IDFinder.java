@@ -204,9 +204,9 @@ public class IDFinder extends BaseElementWalker
 				{
 					idParent += "." + productID;
 				}
-				return idParent;
 			}
-			return e.getID();
+
+			return idParent;
 		}
 
 		/**
