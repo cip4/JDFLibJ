@@ -542,6 +542,37 @@ class XJDFToJDFConverterTest extends JDFTestCaseBase
 	 *
 	 */
 	@Test
+	void testColorantControlSpace()
+	{
+		final XJDFHelper h = new XJDFHelper("j", "p", null);
+		h.setTypes(EnumType.ImageSetting.getName());
+		final JDFColorantControl cc = (JDFColorantControl) h.getCreateSet(ElementName.COLORANTCONTROL, EnumUsage.Input).getCreatePartition(0, true)
+				.getResource();
+		cc.setAttribute(ElementName.COLORANTPARAMS, "Cyan Magenta Yellow Black");
+		cc.setAttribute(ElementName.COLORANTORDER, "Cyan Black");
+		cc.setAttribute(ElementName.COLORANTCONVERTPROCESS, "P1 P2");
+		cc.setProcessColorModel("DeviceCMYK");
+
+		final SetHelper cs = h.getCreateSet(ElementName.COLOR, EnumUsage.Input);
+		cs.getCreatePartition(new JDFAttributeMap(AttributeName.SEPARATION, "P1"), true).setResourceAttribute(AttributeName.ACTUALCOLORNAME, "Pantone 1");
+		cs.getCreatePartition(new JDFAttributeMap(AttributeName.SEPARATION, "P2"), true).setResourceAttribute(AttributeName.ACTUALCOLORNAME, "Pantone 2");
+		writeRoundTripX(h, "cc", EnumValidationLevel.Incomplete);
+		final XJDFToJDFConverter conv = new XJDFToJDFConverter(null);
+		final JDFDoc docjdf = conv.convert(h);
+		final JDFNode n = docjdf.getJDFRoot();
+
+		final JDFColorantControl ccNew = (JDFColorantControl) n.getResource(ElementName.COLORANTCONTROL, EnumUsage.Input, null, 0);
+		assertNull(ccNew.getColorantParams());
+		assertEquals(ccNew.getColorantOrder().getSeparations(), new VString("Cyan Black", null));
+		assertEquals(ccNew.getColorantConvertProcess().getSeparations(), new VString("Pantone 1,Pantone 2", ","));
+		assertNull(ccNew.getDeviceColorantOrder());
+	}
+
+	/**
+	 *
+	 *
+	 */
+	@Test
 	void testColorantAlias()
 	{
 		final XJDFHelper h = new XJDFHelper("j", "p", null);
