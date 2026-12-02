@@ -284,10 +284,8 @@ public abstract class JDFAutoInk extends JDFResource
 	 */
 	public VString getSpecialInk()
 	{
-		final VString vStrAttrib = new VString();
 		final String s = getAttribute(AttributeName.SPECIALINK, null, JDFCoreConstants.EMPTYSTRING);
-		vStrAttrib.setAllStrings(s, " ");
-		return vStrAttrib;
+		return new VString(s);
 	}
 
 	/*

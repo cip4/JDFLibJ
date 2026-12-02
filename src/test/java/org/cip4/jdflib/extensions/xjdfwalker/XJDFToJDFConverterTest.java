@@ -522,8 +522,10 @@ class XJDFToJDFConverterTest extends JDFTestCaseBase
 				.getResource();
 		cc.setAttribute(ElementName.COLORANTPARAMS, "Cyan Magenta Yellow Black");
 		cc.setAttribute(ElementName.COLORANTORDER, "Cyan Black");
+		cc.setAttribute(ElementName.COLORANTCONVERTPROCESS, "P1 P2");
 		cc.setProcessColorModel("DeviceCMYK");
 
+		writeRoundTripX(h, "cc", EnumValidationLevel.Incomplete);
 		final XJDFToJDFConverter conv = new XJDFToJDFConverter(null);
 		final JDFDoc docjdf = conv.convert(h);
 		final JDFNode n = docjdf.getJDFRoot();
@@ -531,6 +533,7 @@ class XJDFToJDFConverterTest extends JDFTestCaseBase
 		final JDFColorantControl ccNew = (JDFColorantControl) n.getResource(ElementName.COLORANTCONTROL, EnumUsage.Input, null, 0);
 		assertNull(ccNew.getColorantParams());
 		assertEquals(ccNew.getColorantOrder().getSeparations(), new VString("Cyan Black", null));
+		assertEquals(ccNew.getColorantConvertProcess().getSeparations(), new VString("P1 P2", null));
 		assertNull(ccNew.getDeviceColorantOrder());
 	}
 
