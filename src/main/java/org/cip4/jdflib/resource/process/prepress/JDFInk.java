@@ -2,7 +2,7 @@
  * The CIP4 Software License, Version 1.0
  *
  *
- * Copyright (c) 2001-2014 The International Cooperation for the Integration of
+ * Copyright (c) 2001-2026 The International Cooperation for the Integration of
  * Processes in  Prepress, Press and Postpress (CIP4).  All rights
  * reserved.
  *
@@ -68,24 +68,23 @@
  *
  */
 /**
- * ========================================================================== 
+ * ==========================================================================
  * class JDFInk extends JDFResource
  * ==========================================================================
  * @COPYRIGHT Heidelberger Druckmaschinen AG, 1999-2001 ALL RIGHTS RESERVED
- * @Author: sabjon@topmail.de    using a code generator 
- * Warning! very preliminary test version. 
- * Interface subject to change without prior notice! 
+ * @Author: sabjon@topmail.de    using a code generator
+ * Warning! very preliminary test version.
+ * Interface subject to change without prior notice!
  */
 
 package org.cip4.jdflib.resource.process.prepress;
 
 import org.apache.xerces.dom.CoreDocumentImpl;
 import org.cip4.jdflib.auto.JDFAutoInk;
+import org.cip4.jdflib.core.AttributeName;
 import org.w3c.dom.DOMException;
 
 /**
- * 
- *  
  * @author rainer prosi
  * @date Feb 26, 2014
  */
@@ -95,11 +94,10 @@ public class JDFInk extends JDFAutoInk
 
 	/**
 	 * Constructor for JDFInk
-	 * 
-	 * @param myOwnerDocument 
-	 * @param qualifiedName 
-	 * @throws DOMException 
-	 * 
+	 *
+	 * @param myOwnerDocument
+	 * @param qualifiedName
+	 * @throws DOMException
 	 */
 	public JDFInk(CoreDocumentImpl myOwnerDocument, String qualifiedName) throws DOMException
 	{
@@ -108,9 +106,9 @@ public class JDFInk extends JDFAutoInk
 
 	/**
 	 * Constructor for JDFInk
-	 * @param myOwnerDocument 
-	 * @param myNamespaceURI 
-	 * 
+	 *
+	 * @param myOwnerDocument
+	 * @param myNamespaceURI
 	 * @param qualifiedName
 	 * @throws DOMException
 	 */
@@ -121,12 +119,12 @@ public class JDFInk extends JDFAutoInk
 
 	/**
 	 * Constructor for JDFInk
-	 * @param myOwnerDocument 
-	 * @param myNamespaceURI 
-	 * @param qualifiedName 
-	 * @param myLocalName 
-	 * @throws DOMException 
-	 * 
+	 *
+	 * @param myOwnerDocument
+	 * @param myNamespaceURI
+	 * @param qualifiedName
+	 * @param myLocalName
+	 * @throws DOMException
 	 */
 	public JDFInk(CoreDocumentImpl myOwnerDocument, String myNamespaceURI, String qualifiedName, String myLocalName) throws DOMException
 	{
@@ -134,12 +132,12 @@ public class JDFInk extends JDFAutoInk
 	}
 
 	/**
-	 * @see org.cip4.jdflib.auto.JDFAutoInk#toString()
+	 * (36) set attribute SpecialInk
+	 *
+	 * @param value the value to set the attribute to
 	 */
-	@Override
-	public String toString()
+	public void setSpecialInk(String value)
 	{
-		return "JDFInk[  --> " + super.toString() + " ]";
+		setAttribute(AttributeName.SPECIALINK, value, null);
 	}
 }
-// ==========================================================================

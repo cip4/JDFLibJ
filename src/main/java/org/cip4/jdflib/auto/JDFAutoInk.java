@@ -80,6 +80,7 @@ import org.cip4.jdflib.core.ElemInfoTable;
 import org.cip4.jdflib.core.ElementInfo;
 import org.cip4.jdflib.core.ElementName;
 import org.cip4.jdflib.core.JDFCoreConstants;
+import org.cip4.jdflib.core.VString;
 import org.cip4.jdflib.resource.JDFCertification;
 import org.cip4.jdflib.resource.JDFResource;
 import org.cip4.jdflib.resource.process.JDFContact;
@@ -100,7 +101,7 @@ public abstract class JDFAutoInk extends JDFResource
 		atrInfoTable[0] = new AtrInfoTable(AttributeName.COLORNAME, 0x4444443333l, AttributeInfo.EnumAttributeType.string, null, null);
 		atrInfoTable[1] = new AtrInfoTable(AttributeName.FAMILY, 0x3333333333l, AttributeInfo.EnumAttributeType.NMTOKEN, null, null);
 		atrInfoTable[2] = new AtrInfoTable(AttributeName.INKNAME, 0x3333333333l, AttributeInfo.EnumAttributeType.string, null, null);
-		atrInfoTable[3] = new AtrInfoTable(AttributeName.SPECIALINK, 0x3333333333l, AttributeInfo.EnumAttributeType.NMTOKEN, null, null);
+		atrInfoTable[3] = new AtrInfoTable(AttributeName.SPECIALINK, 0x3333333333l, AttributeInfo.EnumAttributeType.NMTOKENS, null, null);
 		atrInfoTable[4] = new AtrInfoTable(AttributeName.SPECIFICYIELD, 0x3333333333l, AttributeInfo.EnumAttributeType.double_, null, null);
 	}
 
@@ -166,7 +167,7 @@ public abstract class JDFAutoInk extends JDFResource
 	@Override
 	public boolean init()
 	{
-		boolean bRet = super.init();
+		final boolean bRet = super.init();
 		setResourceClass(JDFResource.EnumResourceClass.Consumable);
 		return bRet;
 	}
@@ -271,19 +272,22 @@ public abstract class JDFAutoInk extends JDFResource
 	 *
 	 * @param value the value to set the attribute to
 	 */
-	public void setSpecialInk(String value)
+	public void setSpecialInk(VString value)
 	{
 		setAttribute(AttributeName.SPECIALINK, value, null);
 	}
 
 	/**
-	 * (23) get String attribute SpecialInk
+	 * (21) get VString attribute SpecialInk
 	 *
-	 * @return the value of the attribute
+	 * @return VString the value of the attribute
 	 */
-	public String getSpecialInk()
+	public VString getSpecialInk()
 	{
-		return getAttribute(AttributeName.SPECIALINK, null, JDFCoreConstants.EMPTYSTRING);
+		final VString vStrAttrib = new VString();
+		final String s = getAttribute(AttributeName.SPECIALINK, null, JDFCoreConstants.EMPTYSTRING);
+		vStrAttrib.setAllStrings(s, " ");
+		return vStrAttrib;
 	}
 
 	/*
