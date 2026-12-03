@@ -1321,6 +1321,17 @@ public class SetHelper extends BaseXJDFHelper implements IMatches
 
 	public boolean isEmpty()
 	{
-		return getResource(0) == null;
+		if (theElement == null)
+		{
+			return true;
+		}
+		for (final ResourceHelper r : getResourceList())
+		{
+			if (!r.isEmpty())
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 }

@@ -65,7 +65,6 @@ import org.cip4.jdflib.jmf.JDFMessageService;
 import org.cip4.jdflib.jmf.JDFResourceInfo;
 import org.cip4.jdflib.node.JDFNode.EnumType;
 import org.cip4.jdflib.resource.JDFInterpretingParams;
-import org.cip4.jdflib.resource.JDFStrippingParams;
 import org.cip4.jdflib.resource.process.JDFContact;
 import org.cip4.jdflib.resource.process.press.JDFPrintCondition;
 import org.cip4.jdflib.util.ContainerUtil;
@@ -569,8 +568,10 @@ class XJDFPrepWalker extends BaseElementWalker
 		public KElement walk(final KElement xjdf, final KElement dummy)
 		{
 			final SetHelper sh = SetHelper.getHelper(xjdf);
-			if (ContainerUtil.containsAny(sh.getXJDF().getTypes(), new StringArray("ImpositionPreparation Stripping"))
-					|| xjdf.getXPathElement("Resource/Layout/Position") != null || xjdf.getXPathElement("Resource/Layout/FileSpec") != null)
+			final VString types = sh.getXJDF().getTypes();
+			final StringArray stripTypes = new StringArray("ImpositionPreparation Stripping");
+			if (ContainerUtil.containsAny(types, stripTypes) || xjdf.getXPathElement("Resource/Layout/Position") != null
+					|| xjdf.getXPathElement("Resource/Layout/FileSpec") != null)
 			{
 				moveToStrippingParams(xjdf, sh);
 				if (sh.isEmpty())
@@ -578,28 +579,37 @@ class XJDFPrepWalker extends BaseElementWalker
 					sh.deleteNode();
 					return null;
 				}
+				if (EnumUsage.Input.equals(sh.getUsage()))
+				{
+					types.removeAll(stripTypes);
+					if (types.isEmpty())
+					{
+						sh.setUsage(EnumUsage.Output);
+					}
+				}
+
 			}
 			return super.walk(xjdf, dummy);
 		}
 
-		void moveToStrippingParams(final KElement xjdf, final SetHelper sh)
+		void moveToStrippingParams(final KElement xjdf, final SetHelper layoutSet)
 		{
 			final KElement parent = xjdf.getParentNode_KElement();
-			for (final ResourceHelper loRes : sh.getPartitionList())
+			for (final ResourceHelper loRes : layoutSet.getPartitionList())
 			{
 				if (isStripping(loRes))
 				{
 					final SetHelper shStrip = SetHelper.getCreateSet(parent, ElementName.STRIPPINGPARAMS, EnumUsage.Input);
-					final KElement lo = loRes.getResource();
+					final KElement lo = loRes.getRoot().removeChild(ElementName.LAYOUT, null, 0);
+					final KElement stripRes = shStrip.getRoot().copyElement(loRes.getRoot(), null);
 					if (lo != null)
 					{
-						final JDFStrippingParams sp = (JDFStrippingParams) loRes.getRoot().appendElement(ElementName.STRIPPINGPARAMS);
-						sp.mergeElement(lo, true);
+						lo.renameElement(ElementName.STRIPPINGPARAMS, null);
+						stripRes.moveElement(lo, null);
 					}
-					shStrip.getRoot().moveElement(loRes.getRoot(), null);
-					if (EnumUsage.Output.equals(sh.getUsage()))
+					if (loRes.isEmpty())
 					{
-						sh.appendResource(loRes.getPartMapVector(), false);
+						loRes.deleteNode();
 					}
 				}
 			}
@@ -607,8 +617,8 @@ class XJDFPrepWalker extends BaseElementWalker
 
 		boolean isStripping(final ResourceHelper loRes)
 		{
-			return loRes.getPartKey(AttributeName.SIDE) == null && !VJDFAttributeMap.isEmpty(loRes.getPartMapList())
-					|| loRes.getXPathElement("Layout/Position") != null || loRes.getXPathElement("Layout/FileSpec") != null;
+			return loRes.getPartKey(AttributeName.SIDE) == null || loRes.getXPathElement("Layout/Position") != null
+					|| loRes.getXPathElement("Layout/FileSpec") != null;
 		}
 
 	}

@@ -46,6 +46,7 @@ import org.cip4.jdflib.core.JDFComment;
 import org.cip4.jdflib.core.JDFConstants;
 import org.cip4.jdflib.core.JDFPartAmount;
 import org.cip4.jdflib.core.KElement;
+import org.cip4.jdflib.core.VElement;
 import org.cip4.jdflib.core.VString;
 import org.cip4.jdflib.datatypes.JDFAttributeMap;
 import org.cip4.jdflib.datatypes.JDFAttributeMapArray;
@@ -718,6 +719,30 @@ public class ResourceHelper extends BaseXJDFHelper implements IAmountPoolContain
 		}
 		final KElement newElement = theElement.getParentNode_KElement().copyElement(theElement, theElement.getNextSiblingElement());
 		return new ResourceHelper(newElement);
+	}
+
+	public boolean isEmpty()
+	{
+		if (theElement == null)
+		{
+			return true;
+		}
+		final JDFAttributeMap map = getAttributeMap();
+		map.remove(AttributeName.ID);
+		if (!map.isEmpty())
+		{
+			return false;
+		}
+
+		final VElement kids = theElement.getChildElementVector(null, null);
+		for (final KElement kid : kids)
+		{
+			if (!(kid instanceof JDFPart))
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 }

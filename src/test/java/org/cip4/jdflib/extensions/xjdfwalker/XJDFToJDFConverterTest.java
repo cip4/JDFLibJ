@@ -294,6 +294,43 @@ class XJDFToJDFConverterTest extends JDFTestCaseBase
 		final JDFNode jdf = d.getJDFRoot();
 		final JDFResource loJDF = jdf.getResource(ElementName.LAYOUT);
 		assertEquals("desc", loJDF.getDescriptiveName());
+		for (final JDFResource leaf : loJDF.getLeafArray(false))
+		{
+			assertTrue(leaf.getDescriptiveName().startsWith("s"));
+		}
+	}
+
+	/**
+	 *
+	 */
+	@Test
+	void testLayoutDescNameStrip()
+	{
+		final XJDFToJDFConverter xCon = new XJDFToJDFConverter(null);
+		final XJDFHelper h = new XJDFHelper("j1", "jp1");
+		h.setTypes(EnumType.Stripping.getName());
+		final SetHelper los = h.getCreateSet(ElementName.LAYOUT, EnumUsage.Input);
+		final ResourceHelper lo = los.getCreateResource();
+		lo.setDescriptiveName("desc");
+		for (int i = 1; i <= 2; i++)
+		{
+			final ResourceHelper losh = los.appendResource(new JDFAttributeMap(AttributeName.SHEETNAME, "s" + i), true);
+			losh.setDescriptiveName("sh" + i);
+		}
+		final JDFDoc d = xCon.convert(h);
+		final JDFNode jdf = d.getJDFRoot();
+		final JDFResource loJDF = jdf.getResource(ElementName.LAYOUT);
+		assertEquals("desc", loJDF.getDescriptiveName());
+		for (final JDFResource leaf : loJDF.getLeafArray(false))
+		{
+			assertTrue(leaf.getDescriptiveName().startsWith("s"));
+		}
+		final JDFResource spJDF = jdf.getResource(ElementName.STRIPPINGPARAMS);
+		assertEquals("desc", spJDF.getDescriptiveName());
+		for (final JDFResource leaf : spJDF.getLeafArray(false))
+		{
+			assertTrue(leaf.getDescriptiveName().startsWith("s"));
+		}
 	}
 
 	/**
@@ -3187,8 +3224,10 @@ class XJDFToJDFConverterTest extends JDFTestCaseBase
 		final XJDFToJDFConverter xCon = new XJDFToJDFConverter(null);
 		final JDFDoc d = xCon.convert(xjdfHelper);
 		final JDFNode n = d.getJDFRoot();
-		final JDFLayout loj = (JDFLayout) n.getResource(ElementName.LAYOUT, EnumUsage.Input, 0);
-		assertNull(loj);
+		final JDFLayout loji = (JDFLayout) n.getResource(ElementName.LAYOUT, EnumUsage.Input, 0);
+		final JDFLayout loj = (JDFLayout) n.getResource(ElementName.LAYOUT, EnumUsage.Output, 0);
+		assertNull(loji);
+		assertEquals("Description of the sheet", loj.getDescriptiveName());
 		final JDFStrippingParams sp = (JDFStrippingParams) n.getResource(ElementName.STRIPPINGPARAMS, EnumUsage.Input, 0);
 		assertEquals(EnumResStatus.Available, sp.getResStatus(false));
 		assertEquals("Description of the sheet", sp.getLeaf(0).getDescriptiveName());
