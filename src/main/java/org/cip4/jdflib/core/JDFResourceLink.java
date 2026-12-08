@@ -319,6 +319,7 @@ public class JDFResourceLink extends JDFAutoResourceLink implements IAmountPoolC
 		return "JDFResourceLink[ --> " + super.toString() + " ]";
 	}
 
+	@Override
 	public String shortString()
 	{
 		String ret = getNodeName() + " " + getEUsage();
@@ -1130,18 +1131,21 @@ public class JDFResourceLink extends JDFAutoResourceLink implements IAmountPoolC
 		for (int i = 0; i < vmParts.size(); i++)
 		{
 			final VElement vr = resRoot.getPartitionVector(vmParts.elementAt(i), partUsage);
-			for (final KElement e : vr)
+			if (vr != null)
 			{
-				final JDFResource targ = (JDFResource) e;
-				final VElement leaves = targ.getLeaves(false);
-				for (final Object element : leaves)
+				for (final KElement e : vr)
 				{
-					JDFResource leaf = (JDFResource) element;
-					while (!leaf.getPartMap().overlapMap(vmParts.elementAt(i)) && !leaf.isResourceRoot())
+					final JDFResource targ = (JDFResource) e;
+					final VElement leaves = targ.getLeaves(false);
+					for (final Object element : leaves)
 					{
-						leaf = (JDFResource) leaf.getParentNode();
+						JDFResource leaf = (JDFResource) element;
+						while (!leaf.getPartMap().overlapMap(vmParts.elementAt(i)) && !leaf.isResourceRoot())
+						{
+							leaf = (JDFResource) leaf.getParentNode();
+						}
+						v.add(leaf);
 					}
-					v.add(leaf);
 				}
 			}
 		}
