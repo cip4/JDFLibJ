@@ -2628,11 +2628,13 @@ class XJDFToJDFConverterTest extends JDFTestCaseBase
 		final KElement mi = book.getCreateIntent(ElementName.MEDIAINTENT).getResource();
 		mi.setAttribute(XJDFConstants.Coating, "Gloss");
 		mi.setAttribute(XJDFConstants.BackCoating, "gloss", null);
+		mi.setAttribute(AttributeName.BRAND, "brandy");
 		final XJDFToJDFConverter xCon = new XJDFToJDFConverter(null);
 		final JDFDoc d = xCon.convert(h);
 		final JDFMediaIntent mij = (JDFMediaIntent) d.getJDFRoot().getResource(ElementName.MEDIAINTENT, EnumUsage.Input, 0);
 		assertEquals("Glossy", JDFIntentResource.guessActual(mij, ElementName.FRONTCOATINGS));
 		assertEquals("Glossy", JDFIntentResource.guessActual(mij, ElementName.BACKCOATINGS));
+		assertEquals("brandy", JDFIntentResource.guessActual(mij, ElementName.STOCKBRAND));
 
 		final JDFToXJDF conv = new JDFToXJDF();
 		final KElement xjdf = conv.convert(d.getJDFRoot());
@@ -2640,6 +2642,8 @@ class XJDFToJDFConverterTest extends JDFTestCaseBase
 		final XJDFHelper rt = XJDFHelper.getHelper(xjdf);
 		assertEquals("Gloss", rt.getProduct(0).getIntentAttribute(ElementName.MEDIAINTENT, XJDFConstants.Coating));
 		assertEquals("Gloss", rt.getProduct(0).getIntentAttribute(ElementName.MEDIAINTENT, XJDFConstants.BackCoating));
+		assertEquals("brandy", rt.getProduct(0).getIntentAttribute(ElementName.MEDIAINTENT, AttributeName.BRAND));
+		assertEquals(null, rt.getProduct(0).getIntent(ElementName.MEDIAINTENT).getAttribute(AttributeName.BRAND));
 
 	}
 

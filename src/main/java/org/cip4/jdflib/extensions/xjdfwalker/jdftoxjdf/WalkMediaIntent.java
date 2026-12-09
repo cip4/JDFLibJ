@@ -71,18 +71,14 @@ package org.cip4.jdflib.extensions.xjdfwalker.jdftoxjdf;
 import org.cip4.jdflib.auto.JDFAutoMedia.EnumMediaType;
 import org.cip4.jdflib.core.AttributeName;
 import org.cip4.jdflib.core.ElementName;
-import org.cip4.jdflib.core.JDFElement;
 import org.cip4.jdflib.core.KElement;
 import org.cip4.jdflib.core.VString;
 import org.cip4.jdflib.datatypes.JDFAttributeMap;
 import org.cip4.jdflib.extensions.XJDFConstants;
-import org.cip4.jdflib.resource.intent.JDFIntentResource;
 import org.cip4.jdflib.resource.intent.JDFMediaIntent;
 
 /**
- *
  * @author Rainer Prosi, Heidelberger Druckmaschinen
- *
  */
 public class WalkMediaIntent extends WalkIntentResource
 {
@@ -129,7 +125,6 @@ public class WalkMediaIntent extends WalkIntentResource
 		WalkMedia.updateCoating(map, AttributeName.BACKCOATINGS, XJDFConstants.BackCoating);
 		WalkMedia.updateGrade(map, AttributeName.GRADE, AttributeName.ISOPAPERSUBSTRATE, XJDFConstants.Coating);
 		WalkMedia.updateGrade(map, "BackGrade", AttributeName.BACKISOPAPERSUBSTRATE, XJDFConstants.BackCoating);
-
 		super.updateAttributes(map);
 	}
 
@@ -142,16 +137,6 @@ public class WalkMediaIntent extends WalkIntentResource
 		jdf.removeChild(ElementName.BRIGHTNESS, null, 0);
 		jdf.removeChild(ElementName.MEDIALAYERS, null, 0);
 		super.removeUnusedElements(jdf);
-	}
-
-	/**
-	 * @see org.cip4.jdflib.extensions.xjdfwalker.jdftoxjdf.WalkElement#setAttributes(org.cip4.jdflib.core.KElement, org.cip4.jdflib.core.KElement)
-	 */
-	@Override
-	protected void setAttributes(final KElement jdf, final KElement eNew)
-	{
-		eNew.setNonEmpty(AttributeName.BRAND, JDFIntentResource.guessActual((JDFElement) jdf, ElementName.STOCKBRAND));
-		super.setAttributes(jdf, eNew);
 	}
 
 }

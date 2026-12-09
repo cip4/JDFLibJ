@@ -814,7 +814,7 @@ class PostXJDFWalker extends BaseElementWalker
 	/**
 	 * @author Rainer Prosi, Heidelberger Druckmaschinen
 	 */
-	protected class WalkMediaIntent extends WalkIntent
+	protected class WalkMediaIntent extends WalkElement
 	{
 		/**
 		 *
@@ -862,6 +862,7 @@ class PostXJDFWalker extends BaseElementWalker
 				xjdf.removeAttribute(ElementName.BACKCOATINGS);
 				xjdf.setAttribute(XJDFConstants.BackCoating, getCoating(backcoating));
 			}
+			xjdf.renameAttribute(ElementName.STOCKBRAND, AttributeName.BRAND);
 			super.updateAttributes(xjdf);
 		}
 
@@ -1657,6 +1658,7 @@ class PostXJDFWalker extends BaseElementWalker
 			xjdf.removeAttribute(AttributeName.STATUS);
 			xjdf.removeAttribute(AttributeName.STATUSDETAILS);
 			xjdf.removeAttribute(AttributeName.ID);
+			xjdf.removeAttribute(AttributeName.BRAND);
 			super.updateAttributes(xjdf);
 		}
 

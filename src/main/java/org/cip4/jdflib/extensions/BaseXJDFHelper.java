@@ -103,6 +103,10 @@ public abstract class BaseXJDFHelper
 		{
 			h = XJMFHelper.getHelper(root);
 		}
+		if (h == null)
+		{
+			h = IntentHelper.getHelper(root);
+		}
 		return h;
 	}
 

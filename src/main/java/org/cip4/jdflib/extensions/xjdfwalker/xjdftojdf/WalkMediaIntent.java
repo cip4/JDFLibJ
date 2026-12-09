@@ -68,6 +68,7 @@
  */
 package org.cip4.jdflib.extensions.xjdfwalker.xjdftojdf;
 
+import org.cip4.jdflib.core.AttributeName;
 import org.cip4.jdflib.core.ElementName;
 import org.cip4.jdflib.core.KElement;
 import org.cip4.jdflib.core.VString;
@@ -76,7 +77,7 @@ import org.cip4.jdflib.resource.intent.JDFMediaIntent;
 
 /**
  * TODO discuss and implement varying numcolors for front and back, e.g. 4/1
- * 
+ *
  * @author Rainer Prosi, Heidelberger Druckmaschinen *
  */
 public class WalkMediaIntent extends WalkIntentResource
@@ -129,6 +130,7 @@ public class WalkMediaIntent extends WalkIntentResource
 			elem.removeAttribute(XJDFConstants.BackCoating);
 			elem.setAttribute(ElementName.BACKCOATINGS, getCoating(bc));
 		}
+		elem.renameAttribute(AttributeName.BRAND, ElementName.STOCKBRAND);
 		super.updateAttributes(elem);
 	}
 

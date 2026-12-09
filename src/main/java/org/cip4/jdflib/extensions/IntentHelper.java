@@ -84,6 +84,23 @@ public class IntentHelper extends BaseXJDFHelper
 	}
 
 	/**
+	 * @param elem
+	 * @return
+	 */
+	public static IntentHelper getHelper(final KElement elem)
+	{
+		if (isIntent(elem))
+		{
+			return new IntentHelper(elem);
+		}
+		else if (isIntentResource(elem))
+		{
+			return new IntentHelper(elem.getParentNode_KElement());
+		}
+		return null;
+	}
+
+	/**
 	 * @param toCheck
 	 */
 	public static boolean isIntentResource(final KElement toCheck)
@@ -99,6 +116,14 @@ public class IntentHelper extends BaseXJDFHelper
 		}
 
 		return (XJDFConstants.Intent.equals(parent.getLocalName())) ? new IntentHelper(parent).getResource() == toCheck : false;
+	}
+
+	/**
+	 * @param toCheck
+	 */
+	public static boolean isIntent(final KElement toCheck)
+	{
+		return toCheck != null && XJDFConstants.Intent.equals(toCheck.getLocalName());
 	}
 
 	/**
@@ -135,7 +160,7 @@ public class IntentHelper extends BaseXJDFHelper
 			KElement e = theElement.getFirstChildElement();
 			while (e != null)
 			{
-				if (!(e instanceof JDFPart) && !(e instanceof JDFGeneralID) && !(e instanceof JDFComment))
+				if (EIntentType.getEnum(e.getLocalName()) != null)
 				{
 					return e;
 				}
