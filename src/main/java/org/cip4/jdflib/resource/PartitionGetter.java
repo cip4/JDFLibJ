@@ -396,13 +396,13 @@ public class PartitionGetter
 	public VElement getPartitionVector(JDFAttributeMap m, final EnumPartUsage partUsage)
 	{
 		m = getCompletePartMap(m, false);
+		final VElement v = new VElement();
 		if (m == null)
 		{
-			return null;
+			return v;
 		}
 
 		final JDFAttributeMapArray vMap = getPartitionMaps(m, partUsage, true);
-		final VElement v = new VElement();
 		for (final JDFAttributeMap map : vMap)
 		{
 			v.add(leafMap.get(map));
