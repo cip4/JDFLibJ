@@ -70,6 +70,7 @@ package org.cip4.jdflib.extensions.xjdfwalker.jdftoxjdf;
 
 import org.cip4.jdflib.core.AttributeName;
 import org.cip4.jdflib.core.KElement;
+import org.cip4.jdflib.datatypes.JDFAttributeMap;
 import org.cip4.jdflib.extensions.XJDFConstants;
 import org.cip4.jdflib.resource.intent.JDFIntentResource;
 
@@ -93,7 +94,7 @@ public class WalkIntentResource extends WalkResource
 	@Override
 	protected void moveAttribsToBase(final KElement xjdf, final KElement newResLeaf)
 	{
-		for (final String attrib : new String[] { AttributeName.ID, XJDFConstants.ExternalID })
+		for (final String attrib : new String[] { XJDFConstants.ExternalID, AttributeName.DESCRIPTIVENAME })
 		{
 			if (newResLeaf.hasAttribute(attrib))
 			{
@@ -112,4 +113,17 @@ public class WalkIntentResource extends WalkResource
 	{
 		return toCheck instanceof JDFIntentResource;
 	}
+
+	/**
+	 * @see org.cip4.jdflib.extensions.xjdfwalker.jdftoxjdf.WalkJDFElement#updateAttributes(org.cip4.jdflib.datatypes.JDFAttributeMap)
+	 */
+	@Override
+	protected void updateAttributes(final JDFAttributeMap map)
+	{
+		map.remove(AttributeName.STATUS);
+		map.remove(AttributeName.STATUSDETAILS);
+		map.remove(AttributeName.ID);
+		super.updateAttributes(map);
+	}
+
 }
