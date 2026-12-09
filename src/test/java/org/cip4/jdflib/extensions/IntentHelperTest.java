@@ -78,9 +78,7 @@ import org.cip4.jdflib.core.KElement;
 import org.junit.jupiter.api.Test;
 
 /**
- *
  * @author rainer prosi
- *
  */
 class IntentHelperTest
 {
@@ -92,7 +90,7 @@ class IntentHelperTest
 	{
 		final KElement intent = new JDFDoc("Intent").getRoot();
 		intent.appendElement("Comment");
-		intent.appendElement("foo");
+		intent.appendElement(ElementName.MEDIAINTENT);
 		final IntentHelper intentHelper = new IntentHelper(intent);
 		intentHelper.setSpan("a", "42", "IntegerSpan");
 		intentHelper.setSpan("b/a", "43", "IntegerSpan");
@@ -108,7 +106,7 @@ class IntentHelperTest
 	{
 		final KElement intent = new JDFDoc("Intent").getRoot();
 		intent.appendElement("Comment");
-		intent.appendElement("foo");
+		intent.appendElement(ElementName.MEDIAINTENT);
 		final IntentHelper intentHelper = new IntentHelper(intent);
 		intentHelper.setSpan("a", "42 43", "IntegerSpan");
 		assertEquals(2, intentHelper.getSpanList("a").size());
@@ -121,7 +119,7 @@ class IntentHelperTest
 	void testSetSpan()
 	{
 		final KElement intent = new JDFDoc("Intent").getRoot();
-		intent.appendElement("foo");
+		intent.appendElement(ElementName.MEDIAINTENT);
 		final IntentHelper intentHelper = new IntentHelper(intent);
 		intentHelper.setSpan("a", "42");
 		intentHelper.setSpan("b/a", "43");
@@ -136,8 +134,8 @@ class IntentHelperTest
 	void testIsIntent()
 	{
 		final KElement intent = new JDFDoc(XJDFConstants.Intent).getRoot();
-		intent.setAttribute("Name", "foo");
-		final KElement foo = intent.appendElement("foo");
+		intent.setAttribute("Name", ElementName.MEDIAINTENT);
+		final KElement foo = intent.appendElement(ElementName.MEDIAINTENT);
 		final KElement c = intent.appendElement(ElementName.COMMENT);
 		assertTrue(IntentHelper.isIntentResource(foo));
 		assertFalse(IntentHelper.isIntentResource(intent));
