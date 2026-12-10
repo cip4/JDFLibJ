@@ -102,6 +102,21 @@ class IntentHelperTest
 	 *
 	 */
 	@Test
+	void testGetHelper()
+	{
+		final KElement intent = new JDFDoc("Intent").getRoot();
+		intent.appendElement("Comment");
+		final KElement mi = intent.appendElement(ElementName.MEDIAINTENT);
+		final IntentHelper intentHelper = new IntentHelper(intent);
+		assertEquals(IntentHelper.getHelper(intent), intentHelper);
+		assertEquals(IntentHelper.getHelper(mi), intentHelper);
+
+	}
+
+	/**
+	 *
+	 */
+	@Test
 	void testGetSpanList()
 	{
 		final KElement intent = new JDFDoc("Intent").getRoot();

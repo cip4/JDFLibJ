@@ -46,6 +46,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import javax.xml.transform.Source;
 import javax.xml.transform.TransformerException;
@@ -119,6 +121,21 @@ class SecureURIResolverTest extends JDFTestCaseBase
 		final SecureURIResolver resolver = new SecureURIResolver();
 
 		final Source single = resolver.resolveSingle("../outside.xml", rootDir);
+		assertNull(single);
+	}
+
+	@Test
+	void testResolveSimLinkReturnsNull() throws IOException
+	{
+		final File rootDir = new File(prepareRoot(), "root");
+		rootDir.mkdir();
+		final Path root = rootDir.toPath();
+		final Path out = root.resolve("../outside.xml");
+		final Path in = root.resolve("inside.xml");
+		Files.createSymbolicLink(in, out);
+		final SecureURIResolver resolver = new SecureURIResolver();
+
+		final Source single = resolver.resolveSingle("inside.xml", rootDir);
 		assertNull(single);
 	}
 

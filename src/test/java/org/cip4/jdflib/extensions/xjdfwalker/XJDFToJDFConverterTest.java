@@ -2635,6 +2635,7 @@ class XJDFToJDFConverterTest extends JDFTestCaseBase
 		assertEquals("Glossy", JDFIntentResource.guessActual(mij, ElementName.FRONTCOATINGS));
 		assertEquals("Glossy", JDFIntentResource.guessActual(mij, ElementName.BACKCOATINGS));
 		assertEquals("brandy", JDFIntentResource.guessActual(mij, ElementName.STOCKBRAND));
+		assertEquals("brandy", mij.getBrand());
 
 		final JDFToXJDF conv = new JDFToXJDF();
 		final KElement xjdf = conv.convert(d.getJDFRoot());

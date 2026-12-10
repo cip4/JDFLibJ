@@ -130,7 +130,7 @@ public class WalkMediaIntent extends WalkIntentResource
 			elem.removeAttribute(XJDFConstants.BackCoating);
 			elem.setAttribute(ElementName.BACKCOATINGS, getCoating(bc));
 		}
-		elem.renameAttribute(AttributeName.BRAND, ElementName.STOCKBRAND);
+		elem.copyAttribute(ElementName.STOCKBRAND, elem, AttributeName.BRAND, null, null);
 		super.updateAttributes(elem);
 	}
 
