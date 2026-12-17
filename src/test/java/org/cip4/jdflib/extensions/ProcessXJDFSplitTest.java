@@ -72,15 +72,12 @@ import org.cip4.jdflib.util.JDFDate;
 import org.junit.jupiter.api.Test;
 
 /**
- *
  * @author rainer prosi
- *
  */
 class ProcessXJDFSplitTest extends JDFTestCaseBase
 {
 	/**
 	 * @throws Throwable
-	 *
 	 */
 	@Test
 	void testSplitTypesCutting() throws Throwable
@@ -105,7 +102,6 @@ class ProcessXJDFSplitTest extends JDFTestCaseBase
 
 	/**
 	 * @throws Throwable
-	 *
 	 */
 	@Test
 	void testSplitTypesCuttingParams() throws Throwable
@@ -131,12 +127,39 @@ class ProcessXJDFSplitTest extends JDFTestCaseBase
 
 	/**
 	 * @throws Throwable
-	 *
+	 */
+	@Test
+	void testSplitTypesICSProduct() throws Throwable
+	{
+		final XJDFHelper h = new XJDFHelper("j1", "p1", null);
+		h.setCategory("MISCP.ConventionalPrinting");
+		h.setTypes("Product ConventionalPrinting Varnishing");
+		final SetHelper cSet = h.appendResourceSet(ElementName.CONVENTIONALPRINTINGPARAMS, EnumUsage.Input);
+		cSet.appendPartition(new JDFAttributeMap("SheetName", "S1"), true);
+		final SetHelper cuSet = h.appendResourceSet(ElementName.VARNISHINGPARAMS, EnumUsage.Input);
+		cuSet.appendPartition(new JDFAttributeMap("SheetName", "S1"), true);
+		final SetHelper compSet = h.appendResourceSet(ElementName.COMPONENT, EnumUsage.Output);
+		compSet.setCombinedProcessIndex(new JDFIntegerList("1 2"));
+		compSet.appendPartition(new JDFAttributeMap("SheetName", "S1"), true).setExternalID("i1");
+
+		final ProcessXJDFSplit splitter = ProcessXJDFSplit.getICSSplit();
+
+		final Vector<XJDFHelper> c = (Vector<XJDFHelper>) splitter.splitXJDF(h);
+
+		assertEquals(2, c.size());
+		assertEquals("MISCP.ConventionalPrinting", c.get(0).getCategory());
+		assertEquals("MISCP.ConventionalPrinting", c.get(1).getCategory());
+
+	}
+
+	/**
+	 * @throws Throwable
 	 */
 	@Test
 	void testSplitTypesICS() throws Throwable
 	{
 		final XJDFHelper h = new XJDFHelper("j1", "p1", null);
+		h.setCategory("MISCP.ConventionalPrinting");
 		h.setTypes("ConventionalPrinting Varnishing");
 		final SetHelper cSet = h.appendResourceSet(ElementName.CONVENTIONALPRINTINGPARAMS, EnumUsage.Input);
 		cSet.appendPartition(new JDFAttributeMap("SheetName", "S1"), true);
@@ -149,7 +172,9 @@ class ProcessXJDFSplitTest extends JDFTestCaseBase
 		final ProcessXJDFSplit splitter = ProcessXJDFSplit.getICSSplit();
 
 		final Vector<XJDFHelper> c = (Vector<XJDFHelper>) splitter.splitXJDF(h);
+
 		assertEquals(1, c.size());
+		assertEquals("MISCP.ConventionalPrinting", c.get(0).getCategory());
 
 	}
 
@@ -185,7 +210,6 @@ class ProcessXJDFSplitTest extends JDFTestCaseBase
 
 	/**
 	 * @throws Throwable
-	 *
 	 */
 	@Test
 	void testSplitTypesCuttingProduct() throws Throwable
@@ -429,8 +453,8 @@ class ProcessXJDFSplitTest extends JDFTestCaseBase
 		xCon.setSplitter(splitter);
 		final XJDFHelper h = new XJDFHelper("j1", "root", null);
 		final KElement e = h.getRoot();
-		h.getCreateSet(XJDFConstants.Resource, ElementName.CUSTOMERINFO, EnumUsage.Input).getCreatePartition(0, true).getResource().setAttribute(AttributeName.CUSTOMERORDERID,
-				"cc");
+		h.getCreateSet(XJDFConstants.Resource, ElementName.CUSTOMERINFO, EnumUsage.Input).getCreatePartition(0, true).getResource()
+				.setAttribute(AttributeName.CUSTOMERORDERID, "cc");
 		final SetHelper sh = h.getCreateSet(XJDFConstants.Resource, ElementName.CONTACT, EnumUsage.Input);
 		final ResourceHelper ph = sh.getCreatePartition(0, true);
 		ph.setPartMap(new JDFAttributeMap(XJDFConstants.ContactType, EnumContactType.Customer.getName()));
@@ -518,7 +542,6 @@ class ProcessXJDFSplitTest extends JDFTestCaseBase
 
 	/**
 	 * @throws DataFormatException
-	 *
 	 */
 	@Test
 	void testSplitNodeInfo() throws DataFormatException
@@ -542,7 +565,6 @@ class ProcessXJDFSplitTest extends JDFTestCaseBase
 
 	/**
 	 * @throws DataFormatException
-	 *
 	 */
 	@Test
 	void testSplitDevice2() throws DataFormatException
@@ -566,7 +588,6 @@ class ProcessXJDFSplitTest extends JDFTestCaseBase
 
 	/**
 	 * @throws DataFormatException
-	 *
 	 */
 	@Test
 	void testSplitDeviceNI() throws DataFormatException
@@ -618,7 +639,6 @@ class ProcessXJDFSplitTest extends JDFTestCaseBase
 
 	/**
 	 * @throws DataFormatException
-	 *
 	 */
 	@Test
 	void testSplitDeviceNIMix() throws DataFormatException

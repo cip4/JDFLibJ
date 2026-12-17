@@ -158,9 +158,14 @@ public class ProcessXJDFSplit extends AbstractXJDFSplit
 	 */
 	protected void fixCategory(final XJDFHelper h, final VString types, final VString allTypes)
 	{
-		if (!JDFConstants.PRODUCT.equals(types.get(0)) || ContainerUtil.equals(types, allTypes))
+		if (h.getCategory() != null)
 		{
-			h.removeAttribute(AttributeName.CATEGORY, null);
+			final VString allTypes1 = new VString(allTypes);
+			allTypes1.remove(EnumType.Product.getName());
+			if (!JDFConstants.PRODUCT.equals(types.get(0)) && !ContainerUtil.equals(types, allTypes1))
+			{
+				h.removeAttribute(AttributeName.CATEGORY, null);
+			}
 		}
 	}
 
