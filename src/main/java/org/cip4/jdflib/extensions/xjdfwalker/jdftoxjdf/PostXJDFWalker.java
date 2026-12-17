@@ -1137,55 +1137,61 @@ class PostXJDFWalker extends BaseElementWalker
 								pages.add(ir.getRight());
 							}
 						}
-						final int nPage = ruli.getNPage();
-						int nPage0 = 0;
-						for (int pos = 0; pos < pages.size(); pos += 2)
-						{
-							rh2 = (pos > 0) ? rh2.clonePartition() : rh;
-							final VJDFAttributeMap vParts = rh2.getPartMapVector();
-							if (!VJDFAttributeMap.isEmpty(vParts))
-							{
-								vParts.put("Run", "SplitRun" + i++);
-								rh2.setPartMapVector(vParts);
-							}
-							else if (irl.size() > 1)
-							{
-								rh2.setPartMap(new JDFAttributeMap("Run", "SplitRun" + i++));
-							}
-							final JDFRunList ruli2 = (JDFRunList) rh2.getResource();
-							int pages0 = pages.getInt(pos);
-							int pages1 = pages.getInt(pos + 1);
-							ruli2.setAttribute(AttributeName.PAGES, pages0 + " " + pages1);
-							if (ruli2.hasNonEmpty(AttributeName.LOGICALPAGE) && nPage0 > 0)
-							{
-								ruli2.addAttribute(AttributeName.LOGICALPAGE, nPage0, null);
-							}
-							else if (pos > 0)
-							{
-								ruli2.setAttribute(AttributeName.LOGICALPAGE, null);
-							}
-							if (pages0 < 0)
-							{
-								pages0 += nPage;
-							}
-							if (pages1 < 0)
-							{
-								pages1 += nPage;
-							}
-							if (pages0 >= 0 && pages1 >= 0)
-							{
-								nPage0 = 1 + Math.abs(pages0 - pages1);
-								ruli2.setAttribute(AttributeName.NPAGE, "" + nPage0);
-							}
-							else
-							{
-								ruli2.setAttribute(AttributeName.NPAGE, null);
-								nPage0 = 0;
-							}
-						}
+						i = splitModified(i, rh, ruli, rh2, irl, pages);
 					}
 				}
 			}
+		}
+
+		int splitModified(int i, final ResourceHelper rh, final JDFRunList ruli, ResourceHelper rh2, final JDFIntegerRangeList irl, JDFIntegerList pages)
+		{
+			final int nPage = ruli.getNPage();
+			int nPage0 = 0;
+			for (int pos = 0; pos < pages.size(); pos += 2)
+			{
+				rh2 = (pos > 0) ? rh2.clonePartition() : rh;
+				final VJDFAttributeMap vParts = rh2.getPartMapVector();
+				if (!VJDFAttributeMap.isEmpty(vParts))
+				{
+					vParts.put("Run", "SplitRun" + i++);
+					rh2.setPartMapVector(vParts);
+				}
+				else if (irl.size() > 1)
+				{
+					rh2.setPartMap(new JDFAttributeMap("Run", "SplitRun" + i++));
+				}
+				final JDFRunList ruli2 = (JDFRunList) rh2.getResource();
+				int pages0 = pages.getInt(pos);
+				int pages1 = pages.getInt(pos + 1);
+				ruli2.setAttribute(AttributeName.PAGES, pages0 + " " + pages1);
+				if (ruli2.hasNonEmpty(AttributeName.LOGICALPAGE) && nPage0 > 0)
+				{
+					ruli2.addAttribute(AttributeName.LOGICALPAGE, nPage0, null);
+				}
+				else if (pos > 0)
+				{
+					ruli2.setAttribute(AttributeName.LOGICALPAGE, null);
+				}
+				if (pages0 < 0)
+				{
+					pages0 += nPage;
+				}
+				if (pages1 < 0)
+				{
+					pages1 += nPage;
+				}
+				if (pages0 >= 0 && pages1 >= 0)
+				{
+					nPage0 = 1 + Math.abs(pages0 - pages1);
+					ruli2.setAttribute(AttributeName.NPAGE, "" + nPage0);
+				}
+				else
+				{
+					ruli2.setAttribute(AttributeName.NPAGE, null);
+					nPage0 = 0;
+				}
+			}
+			return i;
 		}
 	}
 
