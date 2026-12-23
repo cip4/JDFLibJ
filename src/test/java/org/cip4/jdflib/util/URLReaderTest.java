@@ -328,7 +328,7 @@ class URLReaderTest extends JDFTestCaseBase
 	@Test
 	void testGetFileLocaldotABS()
 	{
-		final URLValidator reader = new URLReader(sm_dirTestDataTemp + "../job.jdf");
+		final URLValidator reader = new URLReader(sm_dirTestDataTemp + "../../job.jdf");
 		reader.addLocalRoot(new File(sm_dirTestData));
 		URLValidator.clearHosts();
 		assertNull(reader.getFile(false));
