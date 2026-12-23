@@ -70,6 +70,9 @@
 
 package org.cip4.jdflib.validate;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -102,6 +105,9 @@ import org.junit.jupiter.api.Test;
  */
 class JDFValidatorTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(JDFValidatorTest.class);
+
 
 	/**
 	 *

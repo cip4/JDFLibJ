@@ -38,12 +38,18 @@
  */
 package org.cip4.jdflib.core;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import org.cip4.jdflib.JDFTestCaseBase;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 class JDFDocumentBuilderTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(JDFDocumentBuilderTest.class);
+
 
 	@Test
 	void testGetParser()

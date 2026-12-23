@@ -42,6 +42,9 @@
  */
 package org.cip4.jdflib.util;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -59,6 +62,9 @@ import org.junit.jupiter.api.Test;
  */
 class CPUTimerTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(CPUTimerTest.class);
+
 
 	/**
 	 *

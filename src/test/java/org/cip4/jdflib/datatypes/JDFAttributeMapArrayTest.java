@@ -44,6 +44,9 @@
  */
 package org.cip4.jdflib.datatypes;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
@@ -61,6 +64,9 @@ import org.junit.jupiter.api.Test;
  */
 class JDFAttributeMapArrayTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(JDFAttributeMapArrayTest.class);
+
 	@Test
 	void testGetArray()
 	{

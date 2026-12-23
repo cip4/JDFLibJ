@@ -36,6 +36,9 @@
  */
 package org.cip4.jdflib.util.net;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -58,6 +61,9 @@ import org.junit.jupiter.api.Test;
  */
 class UrlCheckTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(UrlCheckTest.class);
+
 
 	@BeforeEach
 	void beforeEach()

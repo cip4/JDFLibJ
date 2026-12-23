@@ -76,6 +76,9 @@
  */
 package org.cip4.jdflib.util.net;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -102,6 +105,9 @@ import org.junit.jupiter.api.Test;
  */
 class ProxyUtilTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(ProxyUtilTest.class);
+
 	ProxySelector defaultSel;
 
 	@AfterAll

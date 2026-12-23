@@ -38,6 +38,9 @@
  */
 package org.cip4.jdflib.jmf;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.Vector;
@@ -66,6 +69,9 @@ import org.junit.jupiter.api.Test;
  */
 class JDFQueueFilterTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(JDFQueueFilterTest.class);
+
 	JDFQueue theQueue;
 	JDFJMF theJMF;
 	JDFQueueFilter filter;

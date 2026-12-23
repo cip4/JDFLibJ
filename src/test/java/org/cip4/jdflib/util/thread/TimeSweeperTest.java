@@ -68,6 +68,9 @@
  */
 package org.cip4.jdflib.util.thread;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -79,6 +82,9 @@ import org.junit.jupiter.api.Test;
 
 class TimeSweeperTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(TimeSweeperTest.class);
+
 	class TestRun implements Runnable
 	{
 

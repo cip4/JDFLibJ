@@ -36,6 +36,9 @@
  */
 package org.cip4.jdflib.extensions.examples;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import java.io.File;
 
 import org.cip4.jdflib.JDFTestCaseBase;
@@ -81,6 +84,9 @@ import org.junit.jupiter.api.Test;
  */
 class XJDFIDPTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(XJDFIDPTest.class);
+
 	/**
 	 *
 	 */

@@ -15,3 +15,7 @@ secring.gpg
 ### JetBrains
 .idea
 /*.iml
+
+# Ultralight & root build outputs
+/bin/
+.ultralight/

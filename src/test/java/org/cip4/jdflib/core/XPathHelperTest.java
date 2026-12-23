@@ -36,6 +36,9 @@
  */
 package org.cip4.jdflib.core;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -62,6 +65,9 @@ import org.junit.jupiter.api.Test;
  */
 class XPathHelperTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(XPathHelperTest.class);
+
 	private XPathHelper theHelper;
 
 	/**

@@ -36,6 +36,9 @@
  */
 package org.cip4.jdflib.util.thread;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -48,6 +51,9 @@ import org.junit.jupiter.api.Test;
 
 class MultiTaskQueueTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(MultiTaskQueueTest.class);
+
 	int nRun;
 
 	class WaitRunner implements Runnable

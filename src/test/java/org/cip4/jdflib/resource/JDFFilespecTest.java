@@ -44,6 +44,9 @@
  */
 package org.cip4.jdflib.resource;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -86,6 +89,9 @@ import jakarta.mail.Multipart;
  */
 class JDFFilespecTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(JDFFilespecTest.class);
+
 	@TempDir
 	Path tempDir;
 

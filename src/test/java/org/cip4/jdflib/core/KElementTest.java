@@ -45,6 +45,9 @@
  */
 package org.cip4.jdflib.core;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -93,6 +96,9 @@ import org.w3c.dom.Element;
  */
 class KElementTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(KElementTest.class);
+
 
 	/**
 	 * test whether xmldoc.parse gives a clean empty kelement only doc

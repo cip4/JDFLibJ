@@ -36,6 +36,9 @@
  */
 package org.cip4.jdflib.core;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import java.io.File;
 
 import org.cip4.jdflib.JDFTestCaseBase;
@@ -50,6 +53,9 @@ import org.junit.jupiter.api.Test;
  */
 class XMLParserTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(XMLParserTest.class);
+
 	/**
 	 *
 	 *

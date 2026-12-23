@@ -75,6 +75,9 @@
  */
 package org.cip4.jdflib.auto;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import java.io.File;
 import java.io.FileFilter;
 
@@ -90,6 +93,9 @@ import org.w3c.dom.DOMException;
  */
 class JDFClassInstantiationTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(JDFClassInstantiationTest.class);
+
 	File dir;
 
 	private void traverseNormalClassesAndInstantiate(File dir, DirectoryVisitor visitor)

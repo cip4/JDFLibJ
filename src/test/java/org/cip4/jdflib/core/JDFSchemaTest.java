@@ -45,6 +45,9 @@
  */
 package org.cip4.jdflib.core;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -87,6 +90,9 @@ import org.junit.jupiter.api.Test;
  */
 class JDFSchemaTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(JDFSchemaTest.class);
+
 	JDFParser p = null;
 
 	/**

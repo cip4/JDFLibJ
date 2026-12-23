@@ -42,7 +42,11 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.locks.Lock;
@@ -111,6 +115,9 @@ public abstract class JDFTestCaseBase
 {
 
 	private static final String VALID = "Valid";
+	private static final long STALE_TEMP_DIR_AGE_MILLIS = 3600L * 1000L;
+	private static final String PROCESS_TEMP_DIR_PREFIX = "pid_";
+	private static final Log log = LogFactory.getLog(JDFTestCaseBase.class);
 	protected static Lock sequential = new ReentrantLock();
 	private static final AtomicBoolean tmpCleaned = new AtomicBoolean(false);
 
@@ -119,13 +126,9 @@ public abstract class JDFTestCaseBase
 	{
 		if (tmpCleaned.compareAndSet(false, true))
 		{
-			final File tempDir = new File(sm_dirTestDataTemp);
-			if (tempDir.exists() && System.currentTimeMillis() - tempDir.lastModified() > 3600l * 1000l)
-			{
-				FileUtil.deleteAll(tempDir);
-				tempDir.mkdirs();
-			}
+			cleanupStaleProcessTempDirs();
 		}
+		new File(sm_dirTestDataTemp).mkdirs();
 	}
 
 	/**
@@ -259,10 +262,55 @@ public abstract class JDFTestCaseBase
 	}
 
 	static protected final String sm_dirTestData = getTestDataDir();
-	static protected final String sm_dirTestDataTemp = sm_dirTestData + "temp" + File.separator;
+	static protected final String sm_dirTestDataTempBase = sm_dirTestData + "temp" + File.separator;
+	static protected final String sm_dirTestDataTemp = getIsolatedTempDataDir();
 	static protected final EnumVersion defaultVersion = EnumVersion.Version_1_9;
 	static protected final String sm_dirTestSchemaBase = sm_dirTestData + "schema" + File.separator + "Version_";
 	static protected final String sm_dirTestSchema = sm_dirTestSchemaBase + "1_9" + File.separator;
+
+	private static String getIsolatedTempDataDir()
+	{
+		return sm_dirTestDataTempBase + PROCESS_TEMP_DIR_PREFIX + ProcessHandle.current().pid() + File.separator;
+	}
+
+	static void cleanupStaleProcessTempDirsForTests()
+	{
+		cleanupStaleProcessTempDirs();
+	}
+
+	static void cleanupStaleProcessTempDirsForTests(final Path basePath)
+	{
+		cleanupStaleProcessTempDirs(basePath, System.currentTimeMillis());
+	}
+
+	private static void cleanupStaleProcessTempDirs()
+	{
+		cleanupStaleProcessTempDirs(new File(sm_dirTestDataTempBase).toPath(), System.currentTimeMillis());
+	}
+
+	private static void cleanupStaleProcessTempDirs(final Path basePath, final long now)
+	{
+		if (basePath == null || !Files.isDirectory(basePath, LinkOption.NOFOLLOW_LINKS))
+		{
+			return;
+		}
+		try
+		{
+			final long modified = Files.getLastModifiedTime(basePath, LinkOption.NOFOLLOW_LINKS).toMillis();
+			if (now - modified <= STALE_TEMP_DIR_AGE_MILLIS)
+			{
+				return;
+			}
+			if (!FileUtil.deleteAll(basePath.toFile()) && Files.exists(basePath, LinkOption.NOFOLLOW_LINKS))
+			{
+				log.warn("Failed to delete stale test temp dir base: " + basePath);
+			}
+		}
+		catch (final IOException x)
+		{
+			log.warn("Failed to clean stale process temp dir base: " + basePath, x);
+		}
+	}
 
 	private static String getTestDataDir()
 	{
@@ -385,8 +433,7 @@ public abstract class JDFTestCaseBase
 	protected String author;
 	protected String senderID;
 	protected long mem;
-	protected Log log = LogFactory.getLog(getClass());
-
+	
 	private static boolean netWorkChecked = false;
 	private static boolean bTestNetwork;
 

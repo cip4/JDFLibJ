@@ -36,6 +36,9 @@
  */
 package org.cip4.jdflib.util.thread;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -55,6 +58,9 @@ import org.junit.jupiter.api.Test;
  */
 class OrderedTaskQueueTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(OrderedTaskQueueTest.class);
+
 
 	class WaitRunner implements Runnable
 	{

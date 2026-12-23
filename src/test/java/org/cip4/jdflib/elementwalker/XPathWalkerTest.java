@@ -39,6 +39,9 @@
  */
 package org.cip4.jdflib.elementwalker;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -67,6 +70,9 @@ import org.junit.jupiter.api.Test;
  */
 class XPathWalkerTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(XPathWalkerTest.class);
+
 
 	private final String testFile = "matsch.jdf";
 

@@ -43,6 +43,9 @@
  */
 package org.cip4.jdflib.util;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -85,6 +88,9 @@ import jakarta.mail.Multipart;
  */
 class UrlUtilTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(UrlUtilTest.class);
+
 
 	static final String FTP_SITE = null; // "ftp://speedtest.tele2.net/";
 

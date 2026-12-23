@@ -38,6 +38,9 @@
  */
 package org.cip4.jdflib.util.hotfolder;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -54,6 +57,9 @@ import org.junit.jupiter.api.Test;
 
 class FileTimeTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(FileTimeTest.class);
+
 
 	@Test
 	void testExists()

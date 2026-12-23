@@ -38,6 +38,9 @@
  */
 package org.cip4.jdflib.jmf;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -74,6 +77,9 @@ import org.junit.jupiter.api.Test;
  */
 class QueueTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(QueueTest.class);
+
 	JDFQueue q;
 	protected static int iThread = 0;
 	protected static int iThread2 = 0;

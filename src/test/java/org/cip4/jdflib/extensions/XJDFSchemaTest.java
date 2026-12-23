@@ -36,6 +36,9 @@
  */
 package org.cip4.jdflib.extensions;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -84,6 +87,9 @@ import org.xml.sax.SAXNotSupportedException;
  */
 class XJDFSchemaTest extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(XJDFSchemaTest.class);
+
 
 	class ChangeOrderMaker
 	{

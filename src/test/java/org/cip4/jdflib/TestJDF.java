@@ -39,6 +39,9 @@
 
 package org.cip4.jdflib;
 
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import java.util.Collection;
 
 import org.cip4.jdflib.core.AttributeName;
@@ -65,6 +68,9 @@ import org.junit.jupiter.api.Test;
  */
 class TestJDF extends JDFTestCaseBase
 {
+
+	private static final Log log = LogFactory.getLog(TestJDF.class);
+
 
 	/**
 	 *
