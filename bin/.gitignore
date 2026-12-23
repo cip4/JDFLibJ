@@ -16,3 +16,5 @@ secring.gpg
 .idea
 /*.iml
 /src/
+/main/
+/test/
